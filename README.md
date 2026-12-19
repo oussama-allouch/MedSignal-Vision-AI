@@ -16,7 +16,7 @@ Le projet vise à comparer, sur une partition patient reproductible de BraTS, de
 
 ## État actuel
 
-Jour 01 terminé en local. L'accueil, l'endpoint de santé et l'environnement de développement initial sont disponibles. Les contrôles backend, frontend, navigateur et Docker Compose ont été exécutés avec succès. Les méthodes scientifiques, l'import des données, les modèles et les benchmarks figurent dans la feuille de route. Les résultats expérimentaux sont en attente.
+Jour 01 terminé et publié sur [GitHub](https://github.com/oussama-allouch/MedSignal-Vision-AI). L'accueil, l'endpoint de santé et l'environnement de développement initial sont disponibles. Les contrôles backend, frontend, navigateur et Docker Compose ont été exécutés avec succès. Les méthodes scientifiques, l'import des données, les modèles et les benchmarks figurent dans la feuille de route. Les résultats expérimentaux sont en attente.
 
 ## Installation locale (Windows)
 

@@ -53,7 +53,7 @@ Réponse réelle de GET /api/v1/health :
 }
 ```
 
-Les services de validation ont été arrêtés après les tests. Le workflow GitHub Actions est configuré et attend une publication pour être exécuté sur GitHub.
+Les services de validation ont été arrêtés après les tests. Le workflow GitHub Actions est configuré et le code a été publié. Le résultat d'exécution sur GitHub n'a pas été vérifié.
 
 ## Colab et résultats
 
@@ -61,15 +61,16 @@ Stratégie documentée dans [execution_strategy.md](../architecture/execution_st
 
 ## Blocages et limites
 
-- Aucun remote Git autorisé configuré. Push en attente.
-- GitHub Actions n'a pas encore été exécuté sur GitHub.
+- Le résultat du workflow GitHub Actions distant reste à vérifier.
 - Le runtime Colab et les bibliothèques scientifiques seront vérifiés aux journées correspondantes.
 
 ## Commit
 
 Commit d'initialisation sur main avec le message `chore: initialize MedSignal Vision AI project`.
 
-Le hash du commit contenant ce journal est obtenu avec `git log -1 --format=%H -- docs/daily_logs/day_01.md`.
+Hash du commit initial publié : `4533bbe1c0576b424edb0330d5d8a91d4edc12a2`.
+
+Publication sur [oussama-allouch/MedSignal-Vision-AI](https://github.com/oussama-allouch/MedSignal-Vision-AI), après autorisation de l'auteur. La commande `git ls-remote origin refs/heads/main` a confirmé le hash initial sur GitHub.
 
 ## Suite
 

@@ -2,7 +2,7 @@
 
 | Jour | État | Journal |
 | --- | --- | --- |
-| 01 | Terminé en local | [Jour 01](docs/daily_logs/day_01.md) |
+| 01 | Terminé et publié | [Jour 01](docs/daily_logs/day_01.md) |
 | 02 | À réaliser | — |
 | 03 | À réaliser | — |
 | 04 | À réaliser | — |
@@ -35,4 +35,4 @@ Jour 02, sur instruction explicite de l'auteur. Étude scientifique, vérificati
 
 ## Publication
 
-La branche main a été initialisée localement. La publication GitHub reste en attente de configuration d'un dépôt autorisé.
+La branche main a été publiée sur le [dépôt GitHub autorisé](https://github.com/oussama-allouch/MedSignal-Vision-AI). Le commit initial `4533bbe1c0576b424edb0330d5d8a91d4edc12a2` a été vérifié sur le remote origin.
