@@ -1,0 +1,5 @@
+# Initial scientific dependencies for dataset preparation (Day 03).
+# Install only after checking the existing Colab runtime (Day 02).
+# PyTorch and Torchvision are deliberately managed by the Colab runtime.
+numpy>=1.26,<3
+nibabel>=5.3,<6
