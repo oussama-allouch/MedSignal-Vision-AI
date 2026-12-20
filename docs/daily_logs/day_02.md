@@ -2,7 +2,7 @@
 
 **Date** — 20 décembre 2026.
 
-**État** — Configuration Colab vérifiée avec succès. BraTS 2023 GLI v1 approuvé par l'auteur sous réserve de confirmation de l'accès individuel et des permissions de traitement cloud. Acquisition en attente.
+**État** — Tâches techniques terminées. Configuration Colab vérifiée avec succès. Accès individuel à BraTS 2023 GLI v1 et acceptation des conditions CC BY-NC 4.0 confirmés par l'auteur. Le traitement privé non commercial dans Colab paraît compatible avec les conditions examinées, sous réserve des obligations applicables, aucune confirmation explicite des organisateurs concernant Colab n'ayant été obtenue.
 
 ## Objectifs
 
@@ -16,7 +16,8 @@
 - Dépôt local initialement propre, branche main suivie par origin/main. Commit initial de travail `d4171257652d6e7826f6b733ddf9d6a20b720f64`. Le dépôt GitHub public autorisé a été vérifié.
 - BraTS 2021 a été identifié comme candidat scientifique et possède une distribution TCIA sous CC BY 4.0. Cependant, le paquet Aspera officiel indique que ses fichiers sont indisponibles.
 - Le portail historique CBICA IPP de BraTS 2020 affiche un avis de dépréciation. Synapse indique que les éditions 2018–2021 ne sont plus hébergées.
-- BraTS 2023 Adult Glioma est approuvé par l'auteur comme dataset préféré. La vérification des métadonnées publiques confirme le fichier syn51514132 v1 (exactement 13 172 616 844 octets), son MD5 publié et l'exigence individuelle d'accès 9606684 v4. Le texte officiel de cette exigence confirme la licence CC BY-NC 4.0 et les citations requises. L'autorisation spécifique de traitement dans Colab reste à confirmer.
+- BraTS 2023 Adult Glioma est retenu par l'auteur. La vérification des métadonnées publiques confirme le fichier syn51514132 v1 (exactement 13 172 616 844 octets), son MD5 publié et l'exigence individuelle d'accès 9606684 v4. Le texte officiel de cette exigence confirme la licence CC BY-NC 4.0 et les citations requises.
+- L'auteur a confirmé avoir créé son compte Synapse, accepté les conditions d'utilisation complètes et obtenu la permission de téléchargement du dossier et de l'archive spécifique. Les conditions relues ne comportent aucune interdiction cloud explicite. Le traitement Colab privé paraît compatible avec ces conditions, sous réserve des obligations applicables. La confirmation spécifique des organisateurs n'a pas été obtenue.
 - La documentation explique les annotations WT de chaque édition. Pour GLI 2023, le masque binaire combine les labels 1, 2 et 3, et les suffixes de fichiers FLAIR/segmentation sont `-t2f.nii.gz` et `-seg.nii.gz`. Les acquisitions sont regroupées par identifiant patient avant le split 70/15/15.
 - Le notebook comporte les 13 cellules exécutables demandées, configure le dépôt réel et enregistre les résultats horodatés dans Drive. Il utilise le PyTorch/CUDA préinstallé.
 - Après réception des résultats, la stratégie est adaptée pour utiliser /content pour les données brutes et préparées et le Drive privé pour les artefacts essentiels autorisés. Les estimations de capacité et la reprise après réinitialisation sont documentées.
@@ -31,6 +32,7 @@ Voir [l'étude BraTS](../research/brats_dataset.md) pour les liens vérifiés, l
 - `docs/colab_setup.md`, `docs/daily_logs/day_02.md`.
 - `README.md`, `PROGRESS.md`, `CHANGELOG.md`.
 - Lors de la validation finale du setup, actualisation de `AGENTS.md`, `PROJECT_PLAN.md`, `docs/architecture/execution_strategy.md` et des documents précédents. Le code du notebook testé est conservé au commit `51d15c5ccf27fedd5c9e76a61d42aef490f143b2`. L'auteur a sauvegardé le notebook exécuté sur GitHub au commit `b92ce5d55ad908efd554f37026d7c853d802f1c9`. Ce commit distant a été récupéré et intégré sans écrasement.
+- À la clôture des tâches techniques, mise à jour de la documentation de l'accès et des conditions, de PROGRESS.md, CHANGELOG.md, README.md, PROJECT_PLAN.md, AGENTS.md et de la stratégie d'exécution. Les protections Git pour les fichiers de configuration/cache Synapse et l'archive GLI ont été ajoutées.
 
 ## Vérifications locales
 
@@ -47,6 +49,8 @@ Voir [l'étude BraTS](../research/brats_dataset.md) pour les liens vérifiés, l
 Les vérifications locales portent sur le code et la configuration. Elles ne constituent pas une exécution Colab.
 
 Contrôles de la mise à jour de validation du 20/12/2026 — Pytest 2/2, Ruff check et format (36 fichiers), schéma et compilation des 13 cellules du notebook au SHA exécuté, liens documentaires locaux et calculs des budgets de stockage vérifiés avec succès. Le notebook sauvegardé par l'auteur a été comparé au code initial et ses résultats réels ont été relus. Les résolutions de dépendances futures sont détaillées ci-dessous.
+
+Contrôles de clôture technique après confirmation Synapse — Pytest 2/2 réussis, Ruff check et format réussis (36 fichiers), schéma et sources du notebook inchangé validés, rapport réel préservé, liens documentaires et conversion de la taille de l'archive vérifiés. Les règles d'exclusion Git pour `.synapseConfig`, `.synapseCache/` et l'archive GLI ont été vérifiées avec `git check-ignore`.
 
 ## Exécution Colab réelle — 13/13 cellules
 
@@ -77,7 +81,7 @@ L'auteur a transmis les résultats suivants le 20/12/2026.
 | Overall status | `ready_for_review` |
 | Dataset téléchargé | false |
 
-Rapport — `MyDrive/MedSignal-Vision-AI/logs/colab_setup_20261220T204220544919Z.json`. Le connecteur Google Drive n'a pas retrouvé le fichier. Les résultats détaillés et le champ exact `checks.dependency_install.retained` transmis par l'auteur ont été vérifiés dans la sortie JSON de la treizième cellule du notebook sauvegardé sur GitHub. Le SHA correspond au commit Git publié et les 13 états de contrôles sont cohérents. La configuration Colab est validée. La version Torchvision reste à relever avant son utilisation. [Notebook exécuté](https://github.com/oussama-allouch/MedSignal-Vision-AI/blob/b92ce5d55ad908efd554f37026d7c853d802f1c9/notebooks/00_colab_setup.ipynb).
+Rapport — `MyDrive/MedSignal-Vision-AI/logs/colab_setup_20261220T204220544919Z.json`. Le connecteur Google Drive n'a pas retrouvé le fichier. Les résultats détaillés et le champ exact `checks.dependency_install.retained` transmis par l'auteur ont été vérifiés dans la sortie JSON de la treizième cellule du notebook sauvegardé sur GitHub. Le SHA correspond au commit Git publié et les 12 contrôles sont réussis, avec sauvegarde persistante du rapport à la treizième cellule. La configuration Colab est validée. La version Torchvision reste à relever avant son utilisation. [Notebook exécuté](https://github.com/oussama-allouch/MedSignal-Vision-AI/blob/b92ce5d55ad908efd554f37026d7c853d802f1c9/notebooks/00_colab_setup.ipynb).
 
 Le champ des dépendances conservées transmis par l'auteur contient NumPy 2.4.6, SciPy 1.16.3, NiBabel 5.5.0, opencv-python 5.1.0.95, opencv-python-headless 5.1.0.95 et opencv-contrib-python 4.14.0.94. Le module importé rapporte cv2 4.14.0, avec tous les imports réussis. Cette coexistence expose le module partagé à un changement de version suivant l'ordre d'installation. La consolidation future recommandée est un fournisseur unique opencv-python-headless 4.14.0.94, après contrôle des dépendances qui requièrent les autres variantes.
 
@@ -94,13 +98,31 @@ Voir le [guide Colab](../colab_setup.md), la [stratégie de stockage/reprise](..
 
 Le notebook de configuration Colab a été exécuté avec succès. Les mesures matérielles et logicielles proviennent de cette session et du rapport transmis par l'auteur. Aucune acquisition de données, expérience de segmentation, entraînement ou benchmark scientifique n'a été effectué. Les résultats d'exécution authentiques sont conservés dans le notebook sauvegardé par l'auteur au commit `b92ce5d55ad908efd554f37026d7c853d802f1c9`.
 
-## Blocages et tâches restantes
+## Confirmation d'accès BraTS — 20/12/2026
 
-- Valider l'accès individuel Synapse à syn51514132 v1 au moyen de l'exigence 9606684. Les métadonnées de la distribution sont vérifiées, mais l'auteur n'a pas encore confirmé le déverrouillage du téléchargement.
-- Les conditions CC BY-NC 4.0 permettent un usage académique non commercial. L'autorisation spécifique de traitement dans un runtime Colab privé et de conservation des artefacts autorisés dans Drive reste à confirmer auprès de l'équipe BraTS/Synapse.
-- Le quota Drive interdit d'y stocker le ZIP complet. Le plan utilise le stockage temporaire Colab et la reprise depuis une source officielle ou copie locale autorisée. Les ressources devront être recontrôlées à chaque session.
-- Consolider OpenCV en fournisseur unique lorsque les nouvelles dépendances l'exigeront et relever la version Torchvision avant l'implémentation des modèles.
-- Attendre la confirmation des conditions et l'instruction explicite de l'auteur avant le Jour 03. Colab est validé.
+| Contrôle | Résultat confirmé par l'auteur |
+| --- | --- |
+| Compte Synapse | Créé |
+| Conditions BraTS 2023 | Relues et acceptées |
+| Permission de téléchargement du dossier | Confirmée |
+| Permission de téléchargement de l'archive spécifique | Confirmée |
+| Dataset / version | BraTS 2023 Adult Glioma (GLI), syn51514132 v1 |
+| Nom du fichier | ASNR-MICCAI-BraTS2023-GLI-Challenge-TrainingData.zip |
+| Taille affichée | 12.27 GB |
+| Licence | CC BY-NC 4.0 |
+| Usage académique non commercial et citations | Confirmés par les conditions relues |
+| Restriction cloud explicite dans les conditions | Aucune identifiée |
+| Confirmation spécifique de Colab par les organisateurs | Non obtenue |
+
+Les métadonnées publiques confirment indépendamment le nom, la version, le MD5 et la taille exacte de 13 172 616 844 octets (12,27 GiB). L'exigence 9606684 v4 est la seule exigence d'accès déclarée pour ce fichier, de type acceptation individuelle, sans certification ou validation de profil imposée. Les conditions générales de Synapse et sa procédure d'accès aux données contrôlées ont été revues. Elles imposent notamment l'accès individuel, la confidentialité, l'attribution des sources et l'interdiction de redistribuer des données à accès contrôlé. Les obligations légales et institutionnelles applicables restent à respecter. Le cas Colab privé est apprécié comme compatible avec les termes examinés, sans affirmation d'une autorisation spécifique des organisateurs. [Étude complète et sources](../research/brats_dataset.md).
+
+## Clôture technique et conditions pour la suite
+
+- Configuration Colab validée, choix du dataset finalisé, accès individuel confirmé et conditions documentées. Les tâches techniques du Jour 02 sont terminées.
+- La stratégie reste de conserver les données originales et préparées dans le stockage temporaire de Colab lorsque les conditions applicables le permettent. Drive privé est réservé aux checkpoints, métriques, journaux et autres artefacts essentiels autorisés. GitHub contient exclusivement le code source et la documentation. Aucune publication publique d'IRM originales ou de masques, aucun partage de token Synapse.
+- Le quota Drive (2,91 GiB) reste insuffisant pour le ZIP complet. Le plan de stockage et de reprise s'appuie sur la VM Colab, avec vérification des ressources à chaque session.
+- Consolider OpenCV en fournisseur unique lorsque les nouvelles dépendances l'exigeront et relever la version Torchvision avant l'implémentation des modèles. Aucun changement du runtime validé aujourd'hui.
+- Le téléchargement de BraTS et le Jour 03 attendent une instruction explicite de l'auteur. Aucune donnée n'a été téléchargée aujourd'hui.
 
 ## Commit
 
@@ -108,4 +130,6 @@ Commit du notebook exécuté — `51d15c5ccf27fedd5c9e76a61d42aef490f143b2`, `do
 
 Commit de sauvegarde des résultats réels via Colab par l'auteur — `b92ce5d55ad908efd554f37026d7c853d802f1c9`, `Created using Colab`.
 
-Commit de validation et mise à jour documentaire — `docs: validate Colab setup and plan BraTS GLI storage`. Le hash est retrouvé avec `git log -1 --format=%H -- docs/daily_logs/day_02.md`.
+Commit de validation et mise à jour documentaire — `65aa4ae4c1dad0aa02c6e1dfc3db6cd7d725280e`, `docs: validate Colab setup and plan BraTS GLI storage`.
+
+Commit de clôture technique du Jour 02 — `docs: finalize day 02 BraTS access and data governance`. Le hash est retrouvé avec `git log -1 --format=%H -- docs/daily_logs/day_02.md`.

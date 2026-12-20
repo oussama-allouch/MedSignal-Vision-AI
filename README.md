@@ -12,11 +12,11 @@ Traitement du signal et des images médicales, amélioration des IRM et segmenta
 
 Dans quelle mesure les traitements classiques dans les domaines spatial et fréquentiel améliorent-ils les performances et la robustesse des modèles de segmentation des tumeurs cérébrales ?
 
-Le projet vise à comparer, sur une partition patient reproductible de BraTS, des prétraitements classiques et deux architectures de segmentation (U-Net léger et U-Net avec encodeur ResNet34). BraTS 2023 Adult Glioma v1 est le dataset préféré approuvé par l'auteur sous réserve des conditions d'accès et de traitement cloud. [Étude du Jour 02](docs/research/brats_dataset.md).
+Le projet vise à comparer, sur une partition patient reproductible de BraTS, des prétraitements classiques et deux architectures de segmentation (U-Net léger et U-Net avec encodeur ResNet34). BraTS 2023 Adult Glioma v1 (Synapse syn51514132) est le dataset retenu, avec accès individuel confirmé et conditions CC BY-NC 4.0 acceptées par l'auteur. [Étude du Jour 02](docs/research/brats_dataset.md).
 
 ## État actuel
 
-Jour 01 terminé et publié sur [GitHub](https://github.com/oussama-allouch/MedSignal-Vision-AI). L'accueil, l'endpoint de santé et l'environnement de développement initial sont disponibles. Au Jour 02, le notebook de configuration Colab a réussi ses 13 cellules sur Tesla T4 et PyTorch 2.14.1+cu130, avec CUDA 13.0. BraTS GLI 2023 v1 est approuvé sous conditions. L'accès individuel Synapse et la permission de traitement cloud restent à confirmer avant toute acquisition. Les méthodes scientifiques, les modèles et les benchmarks figurent dans la feuille de route.
+Jours 01 et 02 (tâches techniques) terminés. L'accueil, l'endpoint de santé et l'environnement de développement initial sont disponibles. Le notebook de configuration Colab a réussi ses 13 cellules sur Tesla T4 et PyTorch 2.14.1+cu130, avec CUDA 13.0. L'accès Synapse à BraTS GLI 2023 v1 est confirmé par l'auteur. Le traitement Colab privé paraît compatible avec les conditions examinées, sous réserve des obligations applicables, et aucune confirmation explicite des organisateurs sur Colab n'a été obtenue. Aucun téléchargement n'a encore été effectué. Les méthodes scientifiques, les modèles et les benchmarks figurent dans la feuille de route.
 
 ## Installation locale (Windows)
 

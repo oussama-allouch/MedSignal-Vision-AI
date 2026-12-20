@@ -41,7 +41,7 @@ Pour chaque notebook, enregistrer le commit utilisé, les chemins des données e
 
 ## Stratégie de stockage adaptée
 
-Le dataset préféré est BraTS 2023 Adult Glioma, archive d'entraînement syn51514132 v1. Son accès et les conditions de traitement sur des services Google doivent être confirmés avant toute acquisition. Le plan suivant s'appliquera lorsque ces conditions seront établies.
+Le dataset retenu est BraTS 2023 Adult Glioma, archive d'entraînement syn51514132 v1. L'auteur confirme son accès individuel Synapse et l'acceptation des conditions CC BY-NC 4.0. Le traitement Colab privé non commercial paraît compatible avec les textes examinés, sous réserve des obligations applicables. Aucune autorisation spécifique de Colab par les organisateurs n'a été obtenue. Le plan suivant s'appliquera aux données lorsque l'auteur autorisera l'acquisition au Jour 03.
 
 | Stockage | Chemins futurs | Contenu |
 | --- | --- | --- |
@@ -74,8 +74,8 @@ Les volumes réels sont distribués en NIfTI compressé. Leur taille exacte et c
 
 ### Acquisition future sans duplication
 
-1. Vérifier l'autorisation de télécharger l'archive officielle et de la traiter dans la VM privée Colab. Avant chaque session, mesurer l'espace disponible et contrôler la taille/version/MD5 publiés.
-2. Si la distribution propose uniquement le ZIP, télécharger l'archive une seule fois dans /content avec le client officiel et les identifiants Synapse personnels disponibles uniquement pour la session. Comparer le checksum de la source.
+1. Lors de l'acquisition autorisée par l'auteur, vérifier que les conditions acceptées et la permission individuelle Synapse sont toujours valides. Le traitement dans la VM privée Colab reste soumis aux conditions applicables. Avant chaque session, mesurer l'espace disponible et contrôler la taille/version/MD5 publiés.
+2. Si la distribution propose uniquement le ZIP, télécharger l'archive une seule fois dans /content avec le client officiel. Conserver le jeton personnel Synapse dans Colab Secrets et le lire uniquement dans la session autorisée avec les scopes view et download. Ne jamais l'afficher ni le copier dans le code, les sorties, Drive ou GitHub. Comparer le checksum de la source.
 3. Lire les noms de membres du ZIP sans extraction globale. Sélectionner environ 60 groupes patient annotés avec une graine et un ordre déterministes. Pour chaque patient retenu, extraire uniquement les fichiers `-t2f.nii.gz` et `-seg.nii.gz` de l'acquisition choisie, après validation du chemin et de la taille des membres.
 4. Préserver les NIfTI compressés et charger les volumes à la demande. Convertir seulement le sous-ensemble utile vers les tableaux traités. Une représentation commune par patient peut servir à tous les pipelines E1–E7 en appliquant les transformations assignées à la volée.
 5. Mesurer les octets réels de chaque sortie, conserver localement l'archive pour éviter un nouveau téléchargement dans la même session si l'espace le permet, et limiter les caches intermédiaires. Les grandes matrices, images et sorties de segmentation individuelles restent dans la VM.
@@ -93,7 +93,7 @@ La priorité va aux petits manifestes, configurations, journaux, métriques tabu
 
 Conserver le meilleur checkpoint de chaque expérience et le dernier état complet de chaque expérience interrompue ou active. Les cinq meilleurs U-Net légers, deux meilleurs ResNet34 U-Net et un checkpoint complet de 30 M paramètres représenteraient ensemble environ 0,65 GiB selon cet exemple. Si les derniers états de sept expériences étaient tous conservés, le total des meilleurs et derniers états atteindrait environ 1,27 GiB, hors buffers et métadonnées. Une sauvegarde en cours peut transitoirement doubler la taille du dernier état. Un budget prévisionnel d'environ 1,5–2 GiB de checkpoints et petits artefacts paraît envisageable sur les 2,91 GiB observés. Le nombre réel de paramètres, les sorties, les états d'optimiseur et le quota devront être vérifiés avant chaque expérience.
 
-Sauvegarder le checkpoint d'abord dans la VM et vérifier sa lisibilité. Copier vers un fichier temporaire dans le répertoire Drive autorisé, vérifier taille et checksum, puis remplacer le fichier attendu en préservant le dernier état valide jusqu'à la réussite de la copie. En cas de quota insuffisant, réduire les sorties facultatives, exporter les artefacts terminés vers un stockage local autorisé et conserver les checkpoints nécessaires à la reprise. Aucun effacement automatique d'un état valide n'est prévu. Les figures de référence et les sorties individuelles issues du dataset ne seront conservées ou publiées que dans la mesure permise par les conditions BraTS.
+Sauvegarder le checkpoint d'abord dans la VM et vérifier sa lisibilité. Copier vers un fichier temporaire dans le répertoire Drive autorisé, vérifier taille et checksum, puis remplacer le fichier attendu en préservant le dernier état valide jusqu'à la réussite de la copie. En cas de quota insuffisant, réduire les sorties facultatives, exporter les artefacts terminés vers un stockage local autorisé et conserver les checkpoints nécessaires à la reprise. Aucun effacement automatique d'un état valide n'est prévu. Les originaux médicaux, masques et sorties individuelles restent privés et exclus de publication. Réserver GitHub au code et à la documentation, et conserver les figures agrégées essentielles dans Drive.
 
 ## Reprise après réinitialisation Colab
 

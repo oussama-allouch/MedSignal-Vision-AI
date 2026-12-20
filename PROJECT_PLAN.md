@@ -9,7 +9,7 @@
 | Jour | Travaux | Critères d'acceptation |
 | --- | --- | --- |
 | 01 | Initialisation et environnement | Structure, accueil React/Tailwind, route de santé FastAPI, dépendances, Compose, tests CPU et documentation. Commit local et push si dépôt autorisé configuré. |
-| 02 | Étude scientifique et Colab | Sources vérifiées, conditions d'accès et de licence BraTS documentées, stratégie Drive autorisée, notebook 00 de configuration. Décision de l'auteur si l'accès est bloqué. |
+| 02 | Étude scientifique et Colab | Sources vérifiées, accès et licence BraTS documentés, stratégie Colab/Drive et conditions applicables établies, notebook 00 vérifié sur résultats réels. Décision de l'auteur sur le dataset. |
 | 03 | Préparation BraTS | Chargement NIfTI, alignement et géométrie, extraction axiale, masques Whole Tumor, manifeste patient 70/15/15 et notebook 01, dataset card. |
 | 04 | Fondamentaux de l'image | Normalisations, statistiques, histogrammes, redimensionnement et tests. |
 | 05 | Filtres spatiaux | Moyenne, Gaussien, médian, bilatéral, NLM et comparaisons documentées. |
@@ -47,7 +47,7 @@
 
 E0, E1, E2, E3, E4 et E6 sont prioritaires. E1–E5 partagent architecture, partitions et budget d'entraînement comparable. E1 et E6 diffèrent aussi par l'architecture. L'effet du seul préentraînement nécessiterait, si possible, un ResNet34 entraîné à partir de poids aléatoires.
 
-Un premier sous-ensemble d'environ 60 patients (extension à 100+ si faisable) sera extrait de BraTS 2023 Adult Glioma, archive d'entraînement officielle syn51514132 v1 approuvée sous réserve de confirmation de l'accès individuel et du traitement cloud. Les partitions 70/15/15 seront enregistrées par patient. Le FLAIR (`-t2f.nii.gz`) et le masque (`-seg.nii.gz`) serviront à la segmentation binaire WT des labels 1, 2 et 3. Les paramètres sont sélectionnés sur validation et gelés avant le test final. Le test de robustesse applique le bruit avant le prétraitement assigné.
+Un premier sous-ensemble d'environ 60 patients (extension à 100+ si faisable) sera extrait de BraTS 2023 Adult Glioma, archive d'entraînement officielle syn51514132 v1 dont l'accès individuel et l'acceptation de la licence CC BY-NC 4.0 sont confirmés par l'auteur. Le traitement privé non commercial dans Colab paraît compatible avec les conditions examinées, sous réserve des obligations applicables, sans confirmation explicite des organisateurs. Les partitions 70/15/15 seront enregistrées par patient. Le FLAIR (`-t2f.nii.gz`) et le masque (`-seg.nii.gz`) serviront à la segmentation binaire WT des labels 1, 2 et 3. Les paramètres sont sélectionnés sur validation et gelés avant le test final. Le test de robustesse applique le bruit avant le prétraitement assigné.
 
 **Configuration initiale envisagée** — FLAIR 2D 192 × 192, U-Net binaire, Dice + BCEWithLogitsLoss, Adam ou AdamW, batch 8 ajustable, LR 0,001, maximum 30 époques, patience 5, meilleure validation Dice, reprise après interruption avec état complet. Le smoke test GPU précède les entraînements longs.
 

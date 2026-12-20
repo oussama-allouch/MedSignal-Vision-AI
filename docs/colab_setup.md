@@ -35,7 +35,7 @@ Les 13 cellules ont été exécutées par Oussama Allouch sur le commit Git `51d
 
 Rapport enregistré par l'auteur dans `MyDrive/MedSignal-Vision-AI/logs/colab_setup_20261220T204220544919Z.json`. Le connecteur Drive n'a pas retrouvé ce fichier. La sortie JSON du notebook publié a permis de vérifier les résultats et `saved_to_drive: true`, ainsi que les trois distributions OpenCV transmises par l'auteur. La version exacte de Torchvision reste à relever avant son utilisation.
 
-**Configuration Colab validée.** Le choix BraTS 2023 GLI v1 est approuvé par l'auteur sous réserve des conditions d'accès et de traitement cloud. Aucune donnée n'a été chargée.
+**Configuration Colab validée.** L'auteur confirme la création de son compte Synapse, l'acceptation des conditions CC BY-NC 4.0 et la permission de téléchargement du dossier et de l'archive BraTS 2023 GLI syn51514132 v1. Le traitement Colab privé paraît compatible avec les conditions examinées, sous réserve des obligations applicables. Aucune confirmation explicite des organisateurs concernant Colab n'a été obtenue. Aucune donnée n'a été chargée.
 
 ## Exécution manuelle
 
@@ -84,7 +84,9 @@ Rapport enregistré par l'auteur dans `MyDrive/MedSignal-Vision-AI/logs/colab_se
     └── colab_setup_<horodatage UTC>.json
 ```
 
-Les répertoires `datasets/BraTS/` et `processed/` créés dans Drive resteront vides en raison du quota limité. Après confirmation des permissions, les prochains notebooks utiliseront `/content/medsignal_work/archives/`, `raw/` et `processed/` pour les données temporaires. Drive sera principalement consacré aux checkpoints, splits autorisés, métriques, figures et journaux. Le stockage et la reprise sont détaillés dans la [stratégie d'exécution](architecture/execution_strategy.md).
+Les répertoires `datasets/BraTS/` et `processed/` créés dans Drive resteront vides en raison du quota limité. Lorsque l'acquisition sera autorisée par l'auteur au Jour 03, les prochains notebooks utiliseront `/content/medsignal_work/archives/`, `raw/` et `processed/` pour les données temporaires, sous réserve des conditions applicables. Drive sera principalement consacré aux checkpoints, splits autorisés, métriques, figures agrégées et journaux essentiels. GitHub reste réservé au code source et à la documentation. Aucune image médicale originale ni aucun masque ne seront publiés. Le stockage et la reprise sont détaillés dans la [stratégie d'exécution](architecture/execution_strategy.md).
+
+Le token Synapse personnel devra être conservé dans les Secrets Colab, accessible au seul notebook autorisé via `google.colab.userdata.get("SYNAPSE_AUTH_TOKEN")`. Utiliser les droits de consultation et de téléchargement nécessaires, sans imprimer le token, l'écrire dans la cellule, le sauvegarder dans Drive, l'inscrire dans les journaux ou le committer. Le Jour 02 ne requiert aucun token ni aucune authentification Synapse programmatique. [Configuration du client Synapse](https://docs.synapse.org/synapse-docs/client-configuration).
 
 ## Compatibilité des dépendances futures
 
@@ -187,4 +189,4 @@ Le notebook peut être relancé intégralement dans un nouveau runtime, ou rejou
 
 Le rapport doit inclure le SHA correspondant au dépôt, le GPU et sa mémoire réelle, la disponibilité CUDA, les versions des cinq modules scientifiques, l'espace libre, la présence des dossiers et le succès du test tensoriel. Le statut ready_for_review indique que les contrôles attendus ont réussi et qu'un fichier persistant a été écrit. En cas de needs_attention, examiner les contrôles concernés.
 
-Les critères du notebook 00 sont satisfaits d'après les résultats réels transmis par l'auteur, avec `ready_for_review` et aucun contrôle en attente. La validation Colab est donc enregistrée. La confirmation de l'accès individuel à l'archive GLI et de ses conditions de traitement cloud reste un prérequis à l'acquisition des données. Le Jour 03 attend la décision sur ces conditions et une nouvelle instruction explicite.
+Les critères du notebook 00 sont satisfaits d'après les résultats réels transmis par l'auteur et vérifiés dans le notebook sauvegardé, avec `ready_for_review` et aucun contrôle en attente. La validation Colab et la confirmation individuelle de l'accès à l'archive GLI sont enregistrées. Le Jour 02 est techniquement terminé. Le Jour 03 attend une instruction explicite, et la stratégie de traitement Colab demeure soumise aux conditions d'utilisation applicables.
