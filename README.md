@@ -12,11 +12,11 @@ Traitement du signal et des images médicales, amélioration des IRM et segmenta
 
 Dans quelle mesure les traitements classiques dans les domaines spatial et fréquentiel améliorent-ils les performances et la robustesse des modèles de segmentation des tumeurs cérébrales ?
 
-Le projet vise à comparer, sur une partition patient reproductible de BraTS, des prétraitements classiques et deux architectures de segmentation (U-Net léger et U-Net avec encodeur ResNet34). Le choix de la version BraTS et la vérification des conditions d'accès sont prévus au jour 02.
+Le projet vise à comparer, sur une partition patient reproductible de BraTS, des prétraitements classiques et deux architectures de segmentation (U-Net léger et U-Net avec encodeur ResNet34). L'[étude du Jour 02](docs/research/brats_dataset.md) décrit les conditions d'accès officielles, les blocages observés pour les versions 2020/2021 et l'alternative proposée à l'auteur.
 
 ## État actuel
 
-Jour 01 terminé et publié sur [GitHub](https://github.com/oussama-allouch/MedSignal-Vision-AI). L'accueil, l'endpoint de santé et l'environnement de développement initial sont disponibles. Les contrôles backend, frontend, navigateur et Docker Compose ont été exécutés avec succès. Les méthodes scientifiques, l'import des données, les modèles et les benchmarks figurent dans la feuille de route. Les résultats expérimentaux sont en attente.
+Jour 01 terminé et publié sur [GitHub](https://github.com/oussama-allouch/MedSignal-Vision-AI). L'accueil, l'endpoint de santé et l'environnement de développement initial sont disponibles. Le Jour 02 est en attente de vérification Colab et de décision sur l'accès BraTS. Les méthodes scientifiques, l'import des données, les modèles et les benchmarks figurent dans la feuille de route. Les résultats expérimentaux sont en attente.
 
 ## Installation locale (Windows)
 
@@ -99,7 +99,7 @@ Arrêter les services avec `docker compose down`.
 | docs/ | Architecture, étude scientifique, journaux, rapport |
 | .github/workflows/ | Contrôles CPU automatisés |
 
-Les dépendances scientifiques et Deep Learning seront complétées aux journées correspondantes. Le fichier requirements-colab.txt définit le premier socle de préparation NIfTI, à utiliser après vérification de l'environnement Colab. PyTorch et Torchvision seront gérés selon l'environnement effectif.
+Les dépendances scientifiques de base sont déclarées dans requirements-colab.txt. Le [notebook Colab du Jour 02](https://colab.research.google.com/github/oussama-allouch/MedSignal-Vision-AI/blob/main/notebooks/00_colab_setup.ipynb) vérifie les bibliothèques et installe les paquets manquants en préservant PyTorch et CUDA. Suivre le [guide Colab](docs/colab_setup.md).
 
 ## Documentation
 
@@ -109,6 +109,10 @@ Les dépendances scientifiques et Deep Learning seront complétées aux journée
 - [Architecture](docs/architecture/overview.md)
 - [Stratégie locale et Colab](docs/architecture/execution_strategy.md)
 - [Journal du jour 01](docs/daily_logs/day_01.md)
+- [Journal du jour 02](docs/daily_logs/day_02.md)
+- [Étude BraTS](docs/research/brats_dataset.md)
+- [Fondements scientifiques](docs/research/scientific_background.md)
+- [Guide Colab](docs/colab_setup.md)
 - [Instructions de travail](AGENTS.md)
 
 Les jeux de données BraTS, les checkpoints sensibles ou volumineux et les identifiants d'accès restent en dehors de Git.

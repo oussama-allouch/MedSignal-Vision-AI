@@ -1,5 +1,8 @@
-# Initial scientific dependencies for dataset preparation (Day 03).
-# Install only after checking the existing Colab runtime (Day 02).
-# PyTorch and Torchvision are deliberately managed by the Colab runtime.
+# Scientific environment verified by notebooks/00_colab_setup.ipynb.
+# Keep compatible preinstalled packages. The notebook installs only missing ones.
+# Any compatible cv2 provider is accepted; headless is the fallback when absent.
+# PyTorch, Torchvision and CUDA are deliberately managed by the Colab runtime.
 numpy>=1.26,<3
+scipy>=1.11,<2
+opencv-python-headless>=4.10,<5
 nibabel>=5.3,<6

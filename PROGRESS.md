@@ -3,7 +3,7 @@
 | Jour | État | Journal |
 | --- | --- | --- |
 | 01 | Terminé et publié | [Jour 01](docs/daily_logs/day_01.md) |
-| 02 | À réaliser | — |
+| 02 | En attente de vérification Colab et décision BraTS | [Jour 02](docs/daily_logs/day_02.md) |
 | 03 | À réaliser | — |
 | 04 | À réaliser | — |
 | 05 | À réaliser | — |
@@ -29,9 +29,11 @@
 | --- | --- |
 | E0–E8 | Aucun entraînement ou benchmark exécuté |
 
-## Prochaine journée
+## Jour 02 — Vérification attendue
 
-Jour 02, sur instruction explicite de l'auteur. Étude scientifique, vérification des sources BraTS et configuration Colab.
+L'étude scientifique et la configuration Colab sont préparées. Exécuter le [notebook 00 dans Colab](https://colab.research.google.com/github/oussama-allouch/MedSignal-Vision-AI/blob/main/notebooks/00_colab_setup.ipynb), puis transmettre le rapport JSON réel. Les voies historiques BraTS 2020/2021 ont été vérifiées et leur acquisition est bloquée. La décision de l'auteur sur la [piste officielle BraTS 2023 GLI ou une réouverture de l'accès 2021](docs/research/brats_dataset.md) reste attendue.
+
+Le Jour 03 attend la validation du Jour 02 et une instruction explicite.
 
 ## Publication
 
