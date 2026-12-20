@@ -1,14 +1,14 @@
 # Étude et choix du dataset BraTS
 
-**Auteur** — Oussama Allouch · **Date de vérification** — 20 décembre 2026.
+**Auteur** — Oussama Allouch · **Date de vérification et décision** — 20 décembre 2026.
 
 ## Décision actuelle
 
-BraTS 2021 (tâche 1, segmentation, cohorte d'entraînement annotée) est le meilleur candidat parmi les éditions 2020 et 2021 sur les plans scientifique et documentaire. L'archive TCIA identifie précisément son DOI, ses conditions CC BY 4.0, sa géométrie et ses identifiants de cas. Elle offre un ensemble plus vaste pour l'extension future du projet.
+**BraTS 2023 Adult Glioma (BraTS-GLI), version 1 de l'archive d'entraînement syn51514132**, est l'édition préférée approuvée explicitement par l'auteur le 20/12/2026, sous réserve de l'accès autorisé et de la confirmation de l'usage en environnement cloud. La cohorte 2023 conserve la pertinence scientifique de BraTS 2021 pour les gliomes adultes, avec une nomenclature d'annotations mise à jour.
 
-**Blocage d'accès observé.** La page de téléchargement officielle mène à un paquet Aspera dont le contenu est indisponible lors de la vérification du 20/12/2026. Le portail CBICA IPP affiche un avis de fermeture et Synapse indique que les éditions 2018–2021 ne sont plus hébergées. Aucun accès effectif aux fichiers du dataset n'est donc confirmé. L'édition 2021 reste la préférence scientifique, sous réserve de rétablissement de l'accès officiel.
+Les voies historiques BraTS 2020/2021 sont documentées ci-dessous. Le portail IPP est déprécié, Synapse a interrompu l'hébergement des éditions 2018–2021 et le paquet TCIA de 2021 était indisponible lors de la vérification initiale.
 
-La recommandation pratique pour débloquer le projet est **BraTS 2023 Adult Glioma (BraTS-GLI)**, proposée par l'équipe Synapse pour accéder aux données des anciennes éditions avec un changement d'étiquetage. Avant de l'adopter, obtenir l'accord explicite de l'auteur, accepter et relire les conditions de cette distribution, puis confirmer son accès et son utilisation via Drive/Colab. Aucun changement de dataset ni téléchargement n'a été réalisé.
+L'identité officielle du fichier GLI 2023, sa version, sa taille et les conditions de téléchargement ont été confirmées par les métadonnées publiques Synapse. L'accès authentifié de l'auteur et la permission spécifique de traitement sur Colab restent à confirmer avant toute acquisition. **Aucune donnée BraTS n'a été téléchargée.**
 
 ## Comparaison des versions
 
@@ -46,13 +46,29 @@ Les nombres décrivent les cohortes historiques ou le paquet référencé. Le ma
 
 Si le paquet TCIA redevient disponible, vérifier dans son interface la possibilité de sélectionner les fichiers NIfTI Task 1 annotés avant toute récupération. La [documentation IBM Faspex](https://download4.boulder.ibm.com/sar/CMA/OSA/0c8mr/0/IBM_Aspera_Faspex_5.0_Guide.pdf) décrit le téléchargement de fichiers particuliers à partir des détails d'un paquet. Cette possibilité n'a pas pu être testée sur le paquet BraTS indisponible.
 
-### Piste officielle à soumettre à l'auteur
+### Édition préférée approuvée — BraTS 2023 Adult Glioma
 
-Le dossier BraTS 2023 GLI contient une entrée officielle pour le ZIP d'entraînement annoté syn51514132. Les métadonnées publiques de l'entité Synapse confirment le nom ASNR-MICCAI-BraTS2023-GLI-Challenge-TrainingData.zip, version 1. [Dossier BraTS 2023 GLI](https://www.synapse.org/Synapse:syn51514105), [ZIP d'entraînement annoté](https://www.synapse.org/Synapse:syn51514132).
+| Métadonnée officielle | Valeur vérifiée le 20/12/2026 |
+| --- | --- |
+| Projet | BraTS 2023 Challenge, syn51156910 |
+| Dossier | BraTS-GLI, syn51514105 |
+| Fichier | ASNR-MICCAI-BraTS2023-GLI-Challenge-TrainingData.zip |
+| Entité et version | syn51514132.1 |
+| Taille compressée | 13 172 616 844 octets (13,17 Go, 12,27 GiB) |
+| MD5 publié | `1abc1e06776230cc440977e4472dd5e1` |
+| Exigence d'accès | BraTS 2023 Post-Challenge Data Access, ID 9606684, version 4 |
+| Type d'exigence | SelfSignAccessRequirement (acceptation individuelle), certification et profil validé non requis selon les métadonnées |
+| Licence | CC BY-NC 4.0, usage non commercial et citations requises |
 
-Selon la procédure publiée, créer un compte Synapse, accéder au dossier Data, cliquer sur Request to Download, lire et accepter les conditions. La page Data Access/Download (mise à jour le 05/11/2026) a été vérifiée via son API de wiki publique. Elle confirme l'accès à tous les utilisateurs inscrits qui acceptent les conditions post-challenge sous CC BY-NC 4.0. L'accès effectif au ZIP requiert cette acceptation. Sa taille compressée n'est pas certifiée ici. [Dossier Data](https://www.synapse.org/Synapse:syn64952532), [conditions officielles](https://www.synapse.org/Synapse:syn51156910/wiki/627000), [API de wiki publique](https://repo-prod.prod.sagebase.org/repo/v1/entity/syn51156910/wiki/627000).
+Sources — [archive officielle](https://www.synapse.org/Synapse:syn51514132), [métadonnées de version](https://repo-prod.prod.sagebase.org/repo/v1/entity/syn51514132/version/1), [métadonnées DRS de taille et checksum](https://repo-prod.prod.sagebase.org/ga4gh/drs/v1/objects/syn51514132.1), [exigence d'accès](https://repo-prod.prod.sagebase.org/repo/v1/entity/syn51514132/accessRequirement).
 
-Le forum officiel précise le changement de label ET de 4 à 3 et fournit un [fichier de correspondance](https://www.synapse.org/Synapse:syn51615438). Il documente aussi les acquisitions supplémentaires de certains patients ([discussion officielle](https://www.synapse.org/Synapse:syn51156910/discussion/threadId=10676)). Si l'auteur choisit cette voie, il faudra vérifier les conditions, les noms, les labels et les groupes patient de cette édition. Le remplacement de version devra être enregistré dans le protocole.
+La page Data Access/Download, mise à jour le 05/11/2026, confirme l'accès aux utilisateurs inscrits acceptant les conditions post-challenge. La vérification en lecture seule de l'API des actions de téléchargement renvoie une exigence d'accès à satisfaire (ID 9606684). Le texte exact de cette exigence (wiki 633059) a également été consulté. Il confirme CC BY-NC et les citations requises. [Actions requises](https://repo-prod.prod.sagebase.org/repo/v1/entity/syn51514132/actions/download), [conditions officielles](https://www.synapse.org/Synapse:syn51156910/wiki/627000), [texte de l'exigence individuelle](https://repo-prod.prod.sagebase.org/repo/v1/access_requirement/9606684/wiki/633059).
+
+Pour accéder ultérieurement aux données, l'auteur devra se connecter à son compte Synapse, ouvrir le dossier Data, cliquer sur Request to Download et accepter personnellement les conditions après lecture. Vérifier ensuite que le fichier syn51514132 v1 est déverrouillé, sans déclencher de téléchargement aujourd'hui. [Dossier Data](https://www.synapse.org/Synapse:syn64952532).
+
+La page officielle GLI décrit 1 470 patients et 5 880 volumes pour les cohortes d'entraînement et de validation réunies. Les 1 251 cas d'entraînement historiquement associés à BraTS 2021 constituent un repère, à confirmer dans l'archive 2023 et à dédupliquer par identifiant patient. La page indique également une version ultérieure dans BraTS 2025. Le projet fixe l'archive GLI 2023 v1 approuvée afin de préserver une provenance reproductible. [Wiki Adult Glioma](https://www.synapse.org/Synapse:syn51156910/wiki/622351), [manuscrit BraTS 2021](https://arxiv.org/html/2107.02314v2).
+
+Le forum officiel documente le suffixe `-seg.nii.gz` pour les masques et `-t2f.nii.gz` pour FLAIR. Certains patients possèdent plusieurs acquisitions baseline, identifiées par les suffixes `-000`, `-001`. Regrouper toutes les acquisitions appartenant à la même racine patient (par exemple `BraTS-GLI-00324`) avant tout split. Pour le sous-ensemble initial, privilégier une acquisition annotée par patient, `-000` lorsqu'elle est disponible, selon une règle déterministe consignée au Jour 03. [Exemple officiel de fichiers annotés](https://www.synapse.org/Synapse:syn51156910/discussion/threadId=11354), [acquisitions supplémentaires](https://www.synapse.org/Synapse:syn51156910/discussion/threadId=10676), [mapping](https://www.synapse.org/Synapse:syn51615438).
 
 ## Licence, redistribution et traitement dans le cloud
 
@@ -60,9 +76,19 @@ Le forum officiel précise le changement de label ET de 4 à 3 et fournit un [fi
 
 **BraTS 2021 via TCIA** — Le paquet public du challenge est indiqué sous [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Cette licence permet la reproduction, l'adaptation et le partage avec attribution, lien de licence et indication des changements. La [politique TCIA du 08/12/2026](https://www.cancerimagingarchive.net/data-usage-policies-and-restrictions/) précise les conditions de recherche, de confidentialité, de licences et d'hébergement des données publiques. D'après ces textes, une copie privée des NIfTI publics et leur calcul dans un runtime Colab sont compatibles avec la licence, sous réserve des conditions propres aux fichiers, des obligations applicables de protection des données et des règles de l'établissement. Aucune validation spécifique à Google Drive/Colab par les organisateurs n'a été trouvée. Cette analyse porte sur le paquet public CC BY, dont l'accès demeure bloqué.
 
-**BraTS 2023 via Synapse** — Les [conditions post-challenge](https://www.synapse.org/Synapse:syn51156910/wiki/627000) imposent la licence [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/), l'usage non commercial et les citations demandées, ainsi qu'une mention du projet Synapse syn51156910. Elles ne précisent pas Google Drive ou Colab. La licence permet la copie et l'adaptation à des fins non commerciales avec attribution. La [documentation générale Synapse](https://docs.synapse.org/synapse-docs/sharing-settings-permissions-and-conditions-for-use) interdit de redistribuer ou partager les données à accès contrôlé, et exige que chaque utilisateur accepte individuellement les conditions. Le transfert privé vers un prestataire cloud doit rester conforme à ces conditions et être confirmé si leur application à ce prestataire est ambiguë. Aucun transfert de données vers Google n'est prévu aujourd'hui. Citer le manuscrit phare, les publications GLI indiquées et Karargyris et al., *Federated benchmarking of medical artificial intelligence with MedPerf* (2023), [DOI : 10.1038/s42256-023-00652-2](https://doi.org/10.1038/s42256-023-00652-2), si cette version est autorisée.
+**BraTS 2023 via Synapse** — L'exigence d'accès individuelle et la page du projet imposent CC BY-NC 4.0, l'usage non commercial, les citations et l'attribution à syn51156910. La licence autorise la reproduction et l'adaptation à des fins non commerciales avec attribution. Le projet respecte cette finalité académique. Les conditions générales de Synapse exigent une acceptation individuelle et interdisent la redistribution des données à accès contrôlé. [Exigence officielle](https://repo-prod.prod.sagebase.org/repo/v1/access_requirement/9606684/wiki/633059), [texte CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/legalcode.en), [conditions de partage Synapse](https://docs.synapse.org/synapse-docs/sharing-settings-permissions-and-conditions-for-use).
 
-Pour notre projet, conserver les fichiers autorisés dans un dossier Drive privé, séparer le code des données, exclure les données et masques de GitHub, préserver les avis de licence, documenter la provenance et les transformations, et éviter toute tentative d'identification des participants. Les données originales DICOM contrôlées restent exclues. Les captures réelles ou artefacts publiés ultérieurement devront respecter la licence de l'édition retenue.
+**Traitement dans Colab et stockage Drive** — La licence autorise la copie et l'adaptation non commerciales. Les conditions de l'exigence 9606684 ne mentionnent aucune plateforme de calcul spécifique. Synapse précise que les traitements sur un fournisseur cloud restent soumis à l'accord applicable et à la responsabilité de l'utilisateur. Un runtime Colab privé constitue une solution techniquement adaptée à la stratégie proposée. Les textes consultés ne confirment pas explicitement l'autorisation de traiter ces données via les services Google. Le projet attend cette clarification avant tout transfert de données, même temporaire dans /content. La conservation des manifestes dérivés, poids et résultats sur un Drive privé doit elle aussi respecter les conditions applicables. [Discussion Synapse sur les fournisseurs cloud](https://www.synapse.org/Synapse:syn5637528/discussion/threadId=1566), [confidentialité et durée de vie des runtimes Colab](https://research.google.com/colaboratory/faq.html).
+
+Le projet doit citer le manuscrit phare, les références GLI requises et Karargyris et al., *Federated benchmarking of medical artificial intelligence with MedPerf* (2023). [DOI 10.1038/s42256-023-00652-2](https://doi.org/10.1038/s42256-023-00652-2), [conditions et citations BraTS 2023](https://www.synapse.org/Synapse:syn51156910/wiki/627000).
+
+### Clarification d'accès encore nécessaire
+
+Question à adresser par l'auteur aux organisateurs dans le [forum officiel BraTS 2023](https://www.synapse.org/Synapse:syn51156910/discussion), avant l'acquisition. Aucun message n'a été envoyé.
+
+> I am conducting non-commercial academic research at FST Tangier using the official BraTS 2023 Adult Glioma training dataset syn51514132, version 1. After individually accepting the post-challenge terms, may I download and temporarily process the dataset in a private Google Colab VM, retain only permitted checkpoints, split manifests, aggregate metrics, figures and logs in a private Google Drive, and use the resulting model for local academic CPU inference? The raw and processed patient images would remain in temporary Colab storage and would never be shared. Could you confirm whether this workflow is permitted and specify any applicable storage, retention or artifact-sharing conditions?
+
+Pour notre projet, conserver les données autorisées uniquement dans l'espace de travail temporaire Colab et réserver le Drive privé aux artefacts essentiels autorisés. Séparer le code des données, exclure les données et masques de GitHub, préserver les avis de licence, documenter la provenance et les transformations et éviter toute tentative d'identification. Les données originales DICOM contrôlées restent exclues. Les captures et artefacts publiés ultérieurement devront respecter les conditions de la distribution.
 
 ## Modalité initiale et annotations
 
@@ -70,16 +96,16 @@ Les quatre séquences apportent des informations complémentaires. FLAIR (Fluid-
 
 Les éditions 2020/2021 utilisent des volumes multi-institutionnels préopératoires alignés sur un espace anatomique commun, rééchantillonnés à 1 mm isotrope et débarrassés du crâne. Les régions ont été annotées et vérifiées par des experts. Les identifiants pseudonymisés du cas et les noms de fichiers permettent d'associer image et masque. Les sources CBICA et TCIA documentent des correspondances avec certaines collections sources. Le découpage patient utilisera les identifiants du dataset officiel et vérifiera les doublons.
 
-| Label 2020/2021 | Signification |
-| --- | --- |
-| 0 | Arrière-plan et tissu hors des régions annotées |
-| 1 | Noyau nécrotique / non rehaussé (NCR/NET dans la nomenclature 2020) |
-| 2 | Région périlésionnelle œdémateuse / infiltrée (ED) |
-| 4 | Tumeur rehaussée par le contraste (ET) |
+| Label 2020/2021 | Label GLI 2023 | Signification |
+| --- | --- | --- |
+| 0 | 0 | Arrière-plan et tissu hors des régions annotées |
+| 1 | 1 | Noyau nécrotique / non rehaussé (NCR/NET dans la nomenclature 2020) |
+| 2 | 2 | Région périlésionnelle œdémateuse / infiltrée (ED) |
+| 4 | 3 | Tumeur rehaussée par le contraste (ET) |
 
-Sources — [description BraTS 2020](https://www.med.upenn.edu/cbica/brats2020/data.html) et [description BraTS 2021 sur TCIA](https://wiki.cancerimagingarchive.net/display/DOI/RSNA-ASNR-MICCAI-BraTS-2021).
+Sources — [description BraTS 2020](https://www.med.upenn.edu/cbica/brats2020/data.html), [description BraTS 2021 sur TCIA](https://wiki.cancerimagingarchive.net/display/DOI/RSNA-ASNR-MICCAI-BraTS-2021) et [description GLI 2023](https://www.synapse.org/Synapse:syn51156910/wiki/622351).
 
-Le masque binaire Whole Tumor (WT) combine les régions 1, 2 et 4. Pour une annotation entière `L(x, y, z)`, fixer `WT = 1` si le label appartient à l'ensemble {1, 2, 4}, et `WT = 0` si le label est 0. Les labels inattendus doivent être signalés avant la conversion. L'objectif du modèle sera la segmentation binaire WT à partir du seul FLAIR. La perte d'information entre régions tumorales et les limites anatomiques propres au FLAIR seront discutées.
+Pour l'édition GLI 2023 approuvée, le masque binaire Whole Tumor (WT) combine les régions **1, 2 et 3**. Pour une annotation entière `L(x, y, z)`, fixer `WT = 1` si le label appartient à {1, 2, 3}, et `WT = 0` si le label est 0. Vérifier que les valeurs observées sont un sous-ensemble de {0, 1, 2, 3}. Les labels inattendus, notamment 4, déclenchent un contrôle explicite de provenance avant conversion. Les anciennes éditions employaient {1, 2, 4}. L'objectif du modèle reste la segmentation binaire WT à partir du seul FLAIR. La perte d'information entre régions tumorales et les limites anatomiques propres au FLAIR seront discutées.
 
 ## NIfTI et protocole de préparation prévu
 
@@ -89,9 +115,7 @@ Après accès autorisé, sélectionner environ 60 patients annotés (objectif ex
 
 ### Budget de stockage
 
-Un volume de 240 × 240 × 155 contient 8 928 000 voxels. Une représentation non compressée float32 du FLAIR et uint8 du masque nécessite 44 640 000 octets par cas, soit environ 2,68 Go pour 60 cas ou 4,46 Go pour 100 cas. Ce sont des estimations calculées, indépendantes de la taille réelle des fichiers NIfTI compressés. Pour 369 cas avec quatre volumes float32 et un masque uint8, la même hypothèse donnerait environ 56 Go non compressés. La taille réelle de téléchargement BraTS 2020 n'a pas pu être vérifiée.
-
-L'offre Google standard de 15 Go est partagée avec les autres services du compte ([Google Drive](https://support.google.com/drive/answer/9312312)). Réserver de l'espace pour les sorties, les checkpoints et une éventuelle archive temporaire. Le rapport Colab mesure l'espace disponible. Le téléchargement intégral des deux tâches BraTS 2021 dépasserait cette capacité.
+Le rapport Colab de l'auteur indique 112,54 GiB libres dans /content et seulement 2,91 GiB dans Drive. L'archive officielle GLI 2023 v1 représente 12,27 GiB. Une représentation non compressée float32 du FLAIR et uint8 du masque sur 60 volumes de 240 × 240 × 155 nécessite environ 2,49 GiB. Les tableaux prétraités 192 × 192 nécessitent jusqu'à 1,60 GiB si toutes les 9 300 coupes sont conservées. Le total de dimensionnement est d'environ 16,36 GiB pour l'archive et les deux représentations de travail, avant espace temporaire de calcul. La stratégie consiste à extraire uniquement le FLAIR et le masque des 60 patients retenus et à préserver les fichiers NIfTI compressés. Les taille et géométrie effectives devront être vérifiées à réception. [Stratégie détaillée de stockage et reprise](../architecture/execution_strategy.md).
 
 ## Références à citer
 
@@ -101,4 +125,4 @@ L'offre Google standard de 15 Go est partagée avec les autres services du compt
 - Bakas S., et al. (2017). *Advancing The Cancer Genome Atlas glioma MRI collections with expert segmentation labels and radiomic features*. Scientific Data, 4, 170117. [DOI : 10.1038/sdata.2017.117](https://doi.org/10.1038/sdata.2017.117).
 - Bakas S., et al. (2018). *Identifying the Best Machine Learning Algorithms for Brain Tumor Segmentation, Progression Assessment, and Overall Survival Prediction in the BRATS Challenge*. [arXiv:1811.02629](https://arxiv.org/abs/1811.02629).
 
-TCIA demande également de créditer le TCGA Research Network et le projet BraTS/Synapse syn25829067. Consulter la section Citations de la fiche dataset pour les mentions exactes et les citations des collections correspondantes avant publication des résultats.
+Pour GLI 2023, citer également Karargyris A., et al. (2023), *Federated benchmarking of medical artificial intelligence with MedPerf*, Nature Machine Intelligence, 5, 799–810. [DOI 10.1038/s42256-023-00652-2](https://doi.org/10.1038/s42256-023-00652-2). Inclure la mention d'attribution du projet BraTS via Synapse syn51156910, conformément aux termes. Les citations historiques de TCIA et du TCGA Research Network restent utiles pour la provenance des données 2020/2021. [Citations demandées par le challenge GLI](https://www.synapse.org/Synapse:syn51156910/wiki/627000).

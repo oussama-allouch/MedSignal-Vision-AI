@@ -1,10 +1,41 @@
 # Guide Google Colab — Jour 02
 
-Ce notebook vérifie la configuration d'un runtime Google Colab GPU avec accès à Google Drive et à GitHub. Il n'effectue aucun entraînement. Le résultat doit être transmis à l'assistant avant validation du Jour 02.
+Ce notebook vérifie la configuration d'un runtime Google Colab GPU avec accès à Google Drive et à GitHub. Le Jour 02 a été exécuté avec succès par l'auteur le 20/12/2026. Il n'effectue aucun entraînement.
 
 **Notebook** — [Ouvrir dans Google Colab](https://colab.research.google.com/github/oussama-allouch/MedSignal-Vision-AI/blob/main/notebooks/00_colab_setup.ipynb).
 
 **Dépôt public** — branche main de [oussama-allouch/MedSignal-Vision-AI](https://github.com/oussama-allouch/MedSignal-Vision-AI).
+
+## Résultats Colab vérifiés
+
+Les 13 cellules ont été exécutées par Oussama Allouch sur le commit Git `51d15c5ccf27fedd5c9e76a61d42aef490f143b2`. Les résultats transmis par l'auteur ont ensuite été recoupés avec le notebook exécuté qu'il a lui-même sauvegardé sur GitHub. Les 13 sources de cellules correspondent exactement au notebook du commit exécuté et les compteurs d'exécution vont de 1 à 13. Le JSON imprimé par la dernière cellule confirme les résultats et le SHA. [Notebook exécuté, commit b92ce5d](https://github.com/oussama-allouch/MedSignal-Vision-AI/blob/b92ce5d55ad908efd554f37026d7c853d802f1c9/notebooks/00_colab_setup.ipynb).
+
+| Contrôle | Résultat de la session du 20/12/2026 |
+| --- | --- |
+| Python | 3.13.18 |
+| GPU NVIDIA | Tesla T4 |
+| Mémoire GPU dédiée | 15 360 MiB (15 GiB) |
+| Pilote NVIDIA | 580.82.07 |
+| CUDA | 13.0 |
+| PyTorch | 2.14.1+cu130 |
+| `torch.cuda.is_available()` | True |
+| Calcul tensoriel GPU | PASSED |
+| NumPy | 2.4.6 |
+| SciPy | 1.16.3 |
+| OpenCV (module cv2) | 4.14.0 |
+| NiBabel | 5.5.0 |
+| Imports des bibliothèques | Réussis |
+| Espace libre Colab | **112,54 GiB** |
+| Espace libre Drive | **2,91 GiB** |
+| Drive / répertoires projet | Montage et création réussis |
+| GitHub / SHA local et distant | Clone réussi, SHA identiques |
+| Contrôles en attente | Aucun |
+| Statut global du rapport | `ready_for_review` |
+| Dataset BraTS téléchargé | false |
+
+Rapport enregistré par l'auteur dans `MyDrive/MedSignal-Vision-AI/logs/colab_setup_20261220T204220544919Z.json`. Le connecteur Drive n'a pas retrouvé ce fichier. La sortie JSON du notebook publié a permis de vérifier les résultats et `saved_to_drive: true`, ainsi que les trois distributions OpenCV transmises par l'auteur. La version exacte de Torchvision reste à relever avant son utilisation.
+
+**Configuration Colab validée.** Le choix BraTS 2023 GLI v1 est approuvé par l'auteur sous réserve des conditions d'accès et de traitement cloud. Aucune donnée n'a été chargée.
 
 ## Exécution manuelle
 
@@ -53,7 +84,94 @@ Ce notebook vérifie la configuration d'un runtime Google Colab GPU avec accès 
     └── colab_setup_<horodatage UTC>.json
 ```
 
-La création des dossiers et la sauvegarde du rapport technique sont indépendantes de l'autorisation d'héberger le dataset. Conserver le répertoire BraTS vide jusqu'à confirmation de l'accès et des conditions de stockage de la version retenue ([étude BraTS](research/brats_dataset.md)).
+Les répertoires `datasets/BraTS/` et `processed/` créés dans Drive resteront vides en raison du quota limité. Après confirmation des permissions, les prochains notebooks utiliseront `/content/medsignal_work/archives/`, `raw/` et `processed/` pour les données temporaires. Drive sera principalement consacré aux checkpoints, splits autorisés, métriques, figures et journaux. Le stockage et la reprise sont détaillés dans la [stratégie d'exécution](architecture/execution_strategy.md).
+
+## Compatibilité des dépendances futures
+
+L'environnement vérifié est Python 3.13.18, PyTorch 2.14.1+cu130 et NumPy 2.4.6. Les métadonnées des distributions et les roues binaires publiées pour CPython 3.13 sur Linux x86_64 ont été consultées le 20/12/2026. Les versions ci-dessous sont des candidats pour les étapes correspondantes. Leur intégration effective et leurs tests fonctionnels auront lieu lorsque le projet en aura besoin.
+
+| Bibliothèque | Version / candidat | Compatibilité examinée |
+| --- | --- | --- |
+| NumPy | 2.4.6 (installé) | Python ≥3.11 et roue Linux cp313 |
+| SciPy | 1.16.3 (installé) | Python ≥3.11, NumPy ≥1.25.2 et <2.6, donc NumPy 2.4.6 compatible |
+| NiBabel | 5.5.0 (installé) | Python ≥3.11, NumPy ≥2.0 |
+| OpenCV headless | 4.14.0.94 (candidat de distribution) | Roue ABI3 Linux, Python 3.13, NumPy ≥2.0. Le module importé dans Colab rapporte 4.14.0. |
+| Torchvision | 0.29.1+cu130 (candidat officiel) | Appariement officiel avec Torch 2.14.1 CUDA 13.0, roue Linux cp313. Version déjà installée à contrôler. |
+| Synapse Python Client | 4.15.0 | Python ≥3.11 et <3.16. Examiner les exigences transitives requests, urllib3, cryptography avant installation. |
+| Albumentations | 2.0.8 | Python ≥3.9, NumPy ≥1.24.4, SciPy ≥1.10, OpenCV headless ≥4.9.0.80. Requiert albucore 0.0.24. |
+| Segmentation Models PyTorch | 0.6.0 | Python ≥3.10, Torch ≥1.11, Torchvision ≥0.12, NumPy ≥1.21.2. Les versions CUDA ci-dessus satisfont ces contraintes déclarées. |
+| timm (si SMP utilisé) | 1.0.32 | Python ≥3.10, dépend de Torch/Torchvision. À valider avec SMP. |
+| Scikit-image | 0.26.0 | Python ≥3.11, NumPy ≥1.24, SciPy ≥1.11.4 |
+| Scikit-learn | 1.8.0 (candidat) | Compatible Python 3.13, et retenu comme candidat pour garder la compatibilité Python 3.11 |
+| Pandas | 3.1.2 | Python ≥3.11, NumPy ≥2.0.2 sous Python 3.13 |
+| Matplotlib | 3.11.2 | Python ≥3.11, NumPy ≥1.25 |
+| Pillow | 13.0.0 | Python ≥3.11 et roue Linux cp313 |
+
+Sources officielles de compatibilité — [PyTorch versions précédentes](https://pytorch.org/get-started/previous-versions/), [index Torchvision CUDA 13.0](https://download.pytorch.org/whl/cu130/torchvision/), [Synapse Python Client](https://pypi.org/project/synapseclient/), [Albumentations](https://pypi.org/project/albumentations/2.0.8/), [Segmentation Models PyTorch](https://pypi.org/project/segmentation-models-pytorch/0.6.0/), [timm](https://pypi.org/project/timm/1.0.32/), [Scikit-image](https://pypi.org/project/scikit-image/0.26.0/), [Scikit-learn](https://pypi.org/project/scikit-learn/1.8.0/), [Pandas](https://pypi.org/project/pandas/3.1.2/), [Matplotlib](https://pypi.org/project/matplotlib/3.11.2/), [Pillow](https://pypi.org/project/Pillow/13.0.0/).
+
+Les dépendances de base importées satisfont les contraintes publiées et les imports ont effectivement réussi dans Colab. Une résolution pip `--dry-run --only-binary=:all:` depuis Windows, avec des tags de roues Linux x86_64 / CPython 3.13 et contraintes sur NumPy 2.4.6, SciPy 1.16.3, NiBabel 5.5.0 et OpenCV headless 4.14.0.94, a résolu 72 paquets pour Synapseclient, Albumentations (dont albucore 0.0.24), Scikit-image, Scikit-learn, Pandas, Matplotlib et Pillow. Aucun paquet n'a été installé. Pour Torchvision, SMP et timm, les exigences déclarées et les roues officielles ont été vérifiées sans téléchargement de PyTorch. Ces contrôles ne reproduisent pas l'ensemble des dépendances du runtime Colab.
+
+Les installations futures seront précédées d'une résolution `pip install --dry-run` avec contraintes sur les versions présentes (en particulier Torch, Torchvision si présente, NumPy et SciPy) et suivies de `pip check`, d'un redémarrage si nécessaire, des tests d'import et des tests numériques correspondant à l'étape. Les bibliothèques lourdes restent planifiées aux jours concernés. Conserver PyTorch/CUDA déjà fonctionnels.
+
+La version officielle de Torchvision appariée est disponible sous CUDA 13.0. Vérifier d'abord `import torchvision`, sa version et les opérateurs nécessaires. Si le runtime possède déjà une version compatible, la conserver. Pour l'inférence locale, maintenir un environnement CPU et vérifier la lecture des poids avec `map_location="cpu"`. Les versions de Torch locales et Colab peuvent différer, ce qui justifie un test de chargement du state_dict avant déploiement.
+
+### Audit des distributions OpenCV
+
+Les quatre distributions PyPI (`opencv-python`, `opencv-python-headless`, `opencv-contrib-python`, `opencv-contrib-python-headless`) utilisent le même module `cv2`. Leur coexistence peut faire qu'une désinstallation efface des fichiers partagés ou qu'un paquet recouvre l'autre. La documentation OpenCV recommande un seul fournisseur. [OpenCV on Wheels](https://pypi.org/project/opencv-python-headless/).
+
+Le champ exact `checks.dependency_install.retained` transmis par l'auteur confirme la coexistence des distributions suivantes.
+
+| Distribution installée | Version réellement enregistrée |
+| --- | --- |
+| opencv-python | 5.1.0.95 |
+| opencv-python-headless | 5.1.0.95 |
+| opencv-contrib-python | 4.14.0.94 |
+| cv2 effectivement importé | **4.14.0** |
+
+Les imports sont tous réussis et le test CUDA est passé. Deux distributions annoncent la version majeure 5, alors que le module commun chargé rapporte 4.14.0. Le notebook a accepté le fournisseur contrib 4.14.0.94 et contrôlé la version effectivement importée conformément à la contrainte `>=4.10,<5`. Cette configuration fonctionne aujourd'hui, mais l'ordre d'installation ou de désinstallation peut changer le binaire chargé. Les distributions 5.1.0.95 ne satisfont pas la contrainte OpenCV 4.x du projet. La provenance exacte du binaire doit être vérifiée par son chemin et les métadonnées du runtime.
+
+La commande de diagnostic suivante, prévue pour un nouveau runtime, inventoriera les paquets et le module importé sans modifier les paquets.
+
+```python
+from importlib import metadata
+
+import cv2
+from packaging.requirements import Requirement
+
+providers = (
+    "opencv-python",
+    "opencv-python-headless",
+    "opencv-contrib-python",
+    "opencv-contrib-python-headless",
+)
+
+for provider in providers:
+    try:
+        print(provider, metadata.version(provider))
+    except metadata.PackageNotFoundError:
+        pass
+
+print("cv2", cv2.__version__, cv2.__file__)
+print("Distributions exposant cv2", metadata.packages_distributions().get("cv2", []))
+
+for dist in metadata.distributions():
+    for dependency in dist.requires or []:
+        requirement = Requirement(dependency)
+        if requirement.name.lower().replace("_", "-") in providers and (
+            requirement.marker is None or requirement.marker.evaluate({"extra": ""})
+        ):
+            print(f"{dist.metadata['Name']} requiert {requirement}")
+```
+
+**Stratégie recommandée pour les futures sessions**
+
+1. Dans un nouveau runtime, relever les distributions, le chemin `cv2.__file__`, les consommateurs de chaque fournisseur et l'état initial de `python -m pip check`. Conserver les versions PyTorch, CUDA, NumPy et SciPy fonctionnelles.
+2. Lorsque les traitements spatiaux ou Albumentations auront besoin d'un environnement consolidé, choisir **`opencv-python-headless==4.14.0.94`** comme fournisseur unique. Cette version correspond au module 4.14.0 validé, dispose d'une roue Linux ABI3 compatible Python 3.13, accepte NumPy 2.4.6 et satisfait la dépendance déclarée par Albumentations 2.0.8. [Métadonnées OpenCV headless 4.14.0.94](https://pypi.org/project/opencv-python-headless/4.14.0.94/).
+3. Vérifier que les dépendances réellement nécessaires peuvent fonctionner avec ce fournisseur. Dans le runtime jetable uniquement, et si le conflit de noms est résolu, désinstaller ensemble les quatre variantes OpenCV installables puis réinstaller uniquement la version headless choisie, avec contraintes sur les versions scientifiques et PyTorch déjà présentes. La désinstallation commune évite de laisser un module cv2 incomplet.
+4. Redémarrer le kernel après le changement. Vérifier qu'un seul fournisseur OpenCV existe, que `cv2.__version__` vaut 4.14.0, tester les opérations utilisées et relancer `pip check`, les imports scientifiques et le test tensoriel CUDA.
+5. Si une dépendance réellement requise impose un autre fournisseur par son nom de distribution, résoudre le conflit avant toute installation ou utiliser un environnement isolé compatible. Si les conflits avec les packages préinstallés empêchent la consolidation, revenir à un runtime Colab neuf pour conserver la configuration de base validée.
+
+Le notebook 00 évite déjà d'installer le paquet headless si un fournisseur compatible est présent. Garder ce comportement pour la vérification de base. Éviter une installation brute de `requirements-colab.txt` dans un runtime contenant un autre fournisseur cv2. Aucun changement d'OpenCV, PyTorch ou CUDA n'a été effectué dans la session déclarée. La consolidation reste une décision de configuration future, lorsque les dépendances qui utilisent OpenCV seront effectivement nécessaires.
 
 ## Dépannage et réexécution
 
@@ -69,4 +187,4 @@ Le notebook peut être relancé intégralement dans un nouveau runtime, ou rejou
 
 Le rapport doit inclure le SHA correspondant au dépôt, le GPU et sa mémoire réelle, la disponibilité CUDA, les versions des cinq modules scientifiques, l'espace libre, la présence des dossiers et le succès du test tensoriel. Le statut ready_for_review indique que les contrôles attendus ont réussi et qu'un fichier persistant a été écrit. En cas de needs_attention, examiner les contrôles concernés.
 
-Le Jour 02 restera en attente tant que l'assistant n'aura pas reçu les résultats et que la décision sur l'accès à BraTS n'aura pas été prise. Le Jour 03 est en attente d'une nouvelle instruction.
+Les critères du notebook 00 sont satisfaits d'après les résultats réels transmis par l'auteur, avec `ready_for_review` et aucun contrôle en attente. La validation Colab est donc enregistrée. La confirmation de l'accès individuel à l'archive GLI et de ses conditions de traitement cloud reste un prérequis à l'acquisition des données. Le Jour 03 attend la décision sur ces conditions et une nouvelle instruction explicite.

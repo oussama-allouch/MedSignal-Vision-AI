@@ -47,11 +47,13 @@
 
 E0, E1, E2, E3, E4 et E6 sont prioritaires. E1–E5 partagent architecture, partitions et budget d'entraînement comparable. E1 et E6 diffèrent aussi par l'architecture. L'effet du seul préentraînement nécessiterait, si possible, un ResNet34 entraîné à partir de poids aléatoires.
 
-Un premier sous-ensemble d'environ 60 patients (extension à 100+ si faisable) sera extrait d'une version BraTS officielle à déterminer. Les partitions 70/15/15 seront enregistrées par patient. Les paramètres sont sélectionnés sur validation et gelés avant le test final. Le test de robustesse applique le bruit avant le prétraitement assigné.
+Un premier sous-ensemble d'environ 60 patients (extension à 100+ si faisable) sera extrait de BraTS 2023 Adult Glioma, archive d'entraînement officielle syn51514132 v1 approuvée sous réserve de confirmation de l'accès individuel et du traitement cloud. Les partitions 70/15/15 seront enregistrées par patient. Le FLAIR (`-t2f.nii.gz`) et le masque (`-seg.nii.gz`) serviront à la segmentation binaire WT des labels 1, 2 et 3. Les paramètres sont sélectionnés sur validation et gelés avant le test final. Le test de robustesse applique le bruit avant le prétraitement assigné.
 
 **Configuration initiale envisagée** — FLAIR 2D 192 × 192, U-Net binaire, Dice + BCEWithLogitsLoss, Adam ou AdamW, batch 8 ajustable, LR 0,001, maximum 30 époques, patience 5, meilleure validation Dice, reprise après interruption avec état complet. Le smoke test GPU précède les entraînements longs.
 
 **Mesures prévues** — PSNR, SSIM, MSE, temps de traitement, Dice, IoU, précision, rappel, spécificité, HD95 quand défini, durée d'inférence, mémoire GPU, paramètres du modèle, historiques loss/Dice/LR. Rapporter au niveau patient et coupe, comportement sur les coupes négatives, conventions des masques vides et répétitions de graines si réalisables.
+
+Le rapport du Jour 02 a validé un runtime Tesla T4 sous Python 3.13.18 et PyTorch 2.14.1+cu130. Les données brutes et préparées seront stockées temporairement sous /content lorsque les conditions de traitement le permettront, et les artefacts essentiels autorisés seront persistés dans Drive. Voir [la stratégie de stockage et reprise](docs/architecture/execution_strategy.md).
 
 ## Produits finaux attendus
 

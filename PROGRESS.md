@@ -3,7 +3,7 @@
 | Jour | État | Journal |
 | --- | --- | --- |
 | 01 | Terminé et publié | [Jour 01](docs/daily_logs/day_01.md) |
-| 02 | En attente de vérification Colab et décision BraTS | [Jour 02](docs/daily_logs/day_02.md) |
+| 02 | Colab vérifié, BraTS GLI approuvé sous conditions. Accès et traitement cloud à confirmer | [Jour 02](docs/daily_logs/day_02.md) |
 | 03 | À réaliser | — |
 | 04 | À réaliser | — |
 | 05 | À réaliser | — |
@@ -29,11 +29,17 @@
 | --- | --- |
 | E0–E8 | Aucun entraînement ou benchmark exécuté |
 
-## Jour 02 — Vérification attendue
+## Jour 02 — Configuration Colab validée
 
-L'étude scientifique et la configuration Colab sont préparées. Exécuter le [notebook 00 dans Colab](https://colab.research.google.com/github/oussama-allouch/MedSignal-Vision-AI/blob/main/notebooks/00_colab_setup.ipynb), puis transmettre le rapport JSON réel. Les voies historiques BraTS 2020/2021 ont été vérifiées et leur acquisition est bloquée. La décision de l'auteur sur la [piste officielle BraTS 2023 GLI ou une réouverture de l'accès 2021](docs/research/brats_dataset.md) reste attendue.
+L'auteur a exécuté les 13 cellules du notebook 00 sur le commit `51d15c5ccf27fedd5c9e76a61d42aef490f143b2`. Python 3.13.18, Tesla T4 (15 360 MiB), PyTorch 2.14.1+cu130, CUDA 13.0, imports, montage Drive et test tensoriel GPU ont réussi. Le rapport indique `ready_for_review` et aucun contrôle en attente. La sortie JSON a été vérifiée dans le notebook sauvegardé sur GitHub par l'auteur au commit `b92ce5d55ad908efd554f37026d7c853d802f1c9`. [Guide et résultats Colab](docs/colab_setup.md).
 
-Le Jour 03 attend la validation du Jour 02 et une instruction explicite.
+BraTS 2023 Adult Glioma, archive d'entraînement officielle syn51514132 v1 (12,27 GiB), est approuvé comme dataset préféré sous réserve des conditions d'accès et de traitement cloud. Les métadonnées et l'exigence d'accès CC BY-NC 4.0 sont vérifiées. L'accès individuel et la permission de traiter les données dans Colab restent à confirmer. [Étude BraTS](docs/research/brats_dataset.md).
+
+Le stockage disponible était de 112,54 GiB sur Colab et 2,91 GiB sur Drive. Le plan réserve le disque temporaire aux données et le Drive aux artefacts essentiels autorisés. Pour 60 patients, l'estimation archive + données + tableaux traités est de 16,36 GiB. [Stockage et reprise](docs/architecture/execution_strategy.md).
+
+L'inventaire OpenCV réel confirme trois distributions (python et python-headless 5.1.0.95, contrib-python 4.14.0.94) alors que cv2 importe la version 4.14.0. La stratégie future privilégie un seul fournisseur headless 4.14.0.94 après contrôle des dépendances. [Audit OpenCV](docs/colab_setup.md#audit-des-distributions-opencv).
+
+Aucune donnée BraTS n'a été téléchargée. Le Jour 03 demeure en attente des confirmations d'accès et d'une instruction explicite.
 
 ## Publication
 

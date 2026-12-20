@@ -12,11 +12,11 @@ Traitement du signal et des images médicales, amélioration des IRM et segmenta
 
 Dans quelle mesure les traitements classiques dans les domaines spatial et fréquentiel améliorent-ils les performances et la robustesse des modèles de segmentation des tumeurs cérébrales ?
 
-Le projet vise à comparer, sur une partition patient reproductible de BraTS, des prétraitements classiques et deux architectures de segmentation (U-Net léger et U-Net avec encodeur ResNet34). L'[étude du Jour 02](docs/research/brats_dataset.md) décrit les conditions d'accès officielles, les blocages observés pour les versions 2020/2021 et l'alternative proposée à l'auteur.
+Le projet vise à comparer, sur une partition patient reproductible de BraTS, des prétraitements classiques et deux architectures de segmentation (U-Net léger et U-Net avec encodeur ResNet34). BraTS 2023 Adult Glioma v1 est le dataset préféré approuvé par l'auteur sous réserve des conditions d'accès et de traitement cloud. [Étude du Jour 02](docs/research/brats_dataset.md).
 
 ## État actuel
 
-Jour 01 terminé et publié sur [GitHub](https://github.com/oussama-allouch/MedSignal-Vision-AI). L'accueil, l'endpoint de santé et l'environnement de développement initial sont disponibles. Le Jour 02 est en attente de vérification Colab et de décision sur l'accès BraTS. Les méthodes scientifiques, l'import des données, les modèles et les benchmarks figurent dans la feuille de route. Les résultats expérimentaux sont en attente.
+Jour 01 terminé et publié sur [GitHub](https://github.com/oussama-allouch/MedSignal-Vision-AI). L'accueil, l'endpoint de santé et l'environnement de développement initial sont disponibles. Au Jour 02, le notebook de configuration Colab a réussi ses 13 cellules sur Tesla T4 et PyTorch 2.14.1+cu130, avec CUDA 13.0. BraTS GLI 2023 v1 est approuvé sous conditions. L'accès individuel Synapse et la permission de traitement cloud restent à confirmer avant toute acquisition. Les méthodes scientifiques, les modèles et les benchmarks figurent dans la feuille de route.
 
 ## Installation locale (Windows)
 
@@ -99,7 +99,7 @@ Arrêter les services avec `docker compose down`.
 | docs/ | Architecture, étude scientifique, journaux, rapport |
 | .github/workflows/ | Contrôles CPU automatisés |
 
-Les dépendances scientifiques de base sont déclarées dans requirements-colab.txt. Le [notebook Colab du Jour 02](https://colab.research.google.com/github/oussama-allouch/MedSignal-Vision-AI/blob/main/notebooks/00_colab_setup.ipynb) vérifie les bibliothèques et installe les paquets manquants en préservant PyTorch et CUDA. Suivre le [guide Colab](docs/colab_setup.md).
+Les dépendances scientifiques de base sont déclarées dans requirements-colab.txt. Le [notebook Colab du Jour 02](https://colab.research.google.com/github/oussama-allouch/MedSignal-Vision-AI/blob/main/notebooks/00_colab_setup.ipynb) a vérifié les bibliothèques en préservant PyTorch et CUDA. Face aux 2,91 GiB disponibles sur Drive et 112,54 GiB dans Colab, la stratégie future utilise le stockage temporaire Colab pour les données et le Drive pour les artefacts essentiels autorisés. [Guide Colab](docs/colab_setup.md), [stratégie de stockage et reprise](docs/architecture/execution_strategy.md).
 
 ## Documentation
 
