@@ -1,5 +1,18 @@
 # Changelog
 
+## Unreleased — 2026-12-21 (Jour 03, en attente d'exécution Colab)
+
+### Added
+
+- Notebook 01 d'acquisition BraTS GLI 2023 et d'analyse exploratoire en 23 cellules, avec authentification privée Synapse, vérification de l'accès et autorisation manuelle désactivée par défaut.
+- Modules de vérification d'intégrité, inventaire ZIP, sélection reproductible de 60 patients uniques (seed 42), extraction sélective FLAIR/segmentation, validation NIfTI et mesures Whole Tumor.
+- Rapports agrégés, manifeste privé de sélection, guide d'exécution et de reprise, tests CPU sur données synthétiques et protections Git des artefacts privés.
+
+### Changed
+
+- Plan de stockage temporaire avec les chemins /content/medsignal_data/raw et selected, contrôle de place disponible et conservation des NIfTI originaux.
+- Métadonnées et exigences Synapse revérifiées. Exécution réelle, résultats EDA et clôture du Jour 03 en attente du retour de l'auteur.
+
 ## Unreleased — 2026-12-20 (Jour 02, tâches techniques terminées)
 
 ### Added

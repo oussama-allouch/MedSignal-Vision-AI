@@ -1,0 +1,5 @@
+# Day 03: CPU data inspection; retain compatible Colab scientific packages.
+numpy>=1.26,<3
+nibabel>=5.3,<6
+matplotlib>=3.9,<4
+synapseclient==4.15.0

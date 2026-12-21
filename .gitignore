@@ -51,6 +51,9 @@ secrets/
 *.h5
 *.log
 ASNR-MICCAI-BraTS2023-GLI-Challenge-TrainingData.zip
+/medsignal_data/
+day_03_acquisition_*
+day_03_private_manifest_*
 
 # Editors and OS
 .vscode/

@@ -10,7 +10,7 @@
 | --- | --- | --- |
 | 01 | Initialisation et environnement | Structure, accueil React/Tailwind, route de santé FastAPI, dépendances, Compose, tests CPU et documentation. Commit local et push si dépôt autorisé configuré. |
 | 02 | Étude scientifique et Colab | Sources vérifiées, accès et licence BraTS documentés, stratégie Colab/Drive et conditions applicables établies, notebook 00 vérifié sur résultats réels. Décision de l'auteur sur le dataset. |
-| 03 | Préparation BraTS | Chargement NIfTI, alignement et géométrie, extraction axiale, masques Whole Tumor, manifeste patient 70/15/15 et notebook 01, dataset card. |
+| 03 | Acquisition BraTS et analyse exploratoire | Notebook 01 avec accès Synapse, acquisition autorisée, contrôle ZIP, sélection reproductible de 60 patients, extraction FLAIR/segmentation, validation NIfTI, analyse des coupes axiales et volumes Whole Tumor, manifeste privé et rapport réel Colab. Les partitions patient 42/9/9 et la préparation des tableaux sont prévues ultérieurement. |
 | 04 | Fondamentaux de l'image | Normalisations, statistiques, histogrammes, redimensionnement et tests. |
 | 05 | Filtres spatiaux | Moyenne, Gaussien, médian, bilatéral, NLM et comparaisons documentées. |
 | 06 | Analyse Fourier | FFT/IFFT, décalage, magnitude, phase, spectres et validation numérique de la reconstruction. |

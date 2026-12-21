@@ -46,10 +46,10 @@ Le dataset retenu est BraTS 2023 Adult Glioma, archive d'entraînement syn515141
 | Stockage | Chemins futurs | Contenu |
 | --- | --- | --- |
 | Colab temporaire | `/content/MedSignal-Vision-AI/` | Clone Git |
-| Colab temporaire | `/content/medsignal_work/archives/` | Archive officielle vérifiée |
-| Colab temporaire | `/content/medsignal_work/raw/BraTS-GLI-2023-v1/` | FLAIR et masque NIfTI du sous-ensemble sélectionné |
-| Colab temporaire | `/content/medsignal_work/processed/` | Tableaux préparés, chargés à la demande |
-| Colab temporaire | `/content/medsignal_work/outputs/` | Sorties intermédiaires et checkpoints en cours d'écriture |
+| Colab temporaire | `/content/medsignal_data/raw/` | Archive officielle vérifiée |
+| Colab temporaire | `/content/medsignal_data/selected/` | FLAIR et masque NIfTI du sous-ensemble sélectionné |
+| Colab temporaire | `/content/medsignal_data/processed/` | Tableaux préparés futurs, chargés à la demande |
+| Colab temporaire | `/content/medsignal_data/outputs/` | Sorties intermédiaires et checkpoints futurs en cours d'écriture |
 | Drive privé | `MyDrive/MedSignal-Vision-AI/splits/` | Manifestes de partition et provenance, selon les droits applicables |
 | Drive privé | `MyDrive/MedSignal-Vision-AI/checkpoints/` | Meilleurs poids et état de reprise nécessaire |
 | Drive privé | `MyDrive/MedSignal-Vision-AI/results/`, `figures/`, `logs/` | Métriques, graphiques, configurations, rapports et journaux essentiels autorisés |
@@ -111,7 +111,7 @@ La reproductibilité à travers des versions ou GPU différents nécessite des c
 | Notebook | Jour | Objectif |
 | --- | --- | --- |
 | 00_colab_setup.ipynb | 02 | Configurer le runtime et les chemins, vérifier les versions et ressources. |
-| 01_prepare_brats.ipynb | 03 | Préparer NIfTI et les partitions patient. |
+| 01_brats_acquisition_eda.ipynb | 03 | Acquérir l'archive versionnée, sélectionner 60 patients, valider NIfTI et produire l'EDA et le manifeste privé. |
 | 02_gpu_smoke_test.ipynb | 13 | Vérifier les formes, le débit, la mémoire et un court entraînement. |
 | 03_train_baselines.ipynb | 14 | Entraîner E1 et E6. |
 | 04_train_preprocessing_experiments.ipynb | 15 | Entraîner E2–E4 et, selon budget, E5/E7. |
@@ -119,4 +119,4 @@ La reproductibilité à travers des versions ou GPU différents nécessite des c
 
 Chaque notebook importera src/ et enregistrera les résultats réels. Le batch initial restera ajustable après benchmark GPU. L'inférence locale utilisera des poids de confiance, un modèle CPU et `map_location`. La compatibilité du state_dict produit dans Colab avec la version PyTorch CPU sera testée lors de l'implémentation de l'inférence.
 
-Au Jour 02 seul le notebook de configuration a été exécuté. Les données BraTS, la préparation, les entraînements et la reprise effective restent en attente des journées correspondantes.
+Au Jour 02 seul le notebook de configuration a été exécuté. Le Jour 03 fournit le [guide d'acquisition et de reprise](../dataset_acquisition.md) et attend son exécution réelle sur Colab. La préparation, les partitions patient et les entraînements restent prévus ultérieurement.

@@ -4,7 +4,7 @@
 | --- | --- | --- |
 | 01 | Terminé et publié | [Jour 01](docs/daily_logs/day_01.md) |
 | 02 | Terminé (tâches techniques). Colab vérifié et accès BraTS GLI confirmé | [Jour 02](docs/daily_logs/day_02.md) |
-| 03 | À réaliser | — |
+| 03 | Implémenté, en attente d'exécution Colab et de revue des résultats | [Jour 03](docs/daily_logs/day_03.md) |
 | 04 | À réaliser | — |
 | 05 | À réaliser | — |
 | 06 | À réaliser | — |
@@ -39,7 +39,13 @@ Le stockage disponible était de 112,54 GiB sur Colab et 2,91 GiB sur Drive. Le 
 
 L'inventaire OpenCV réel confirme trois distributions (python et python-headless 5.1.0.95, contrib-python 4.14.0.94) alors que cv2 importe la version 4.14.0. La stratégie future privilégie un seul fournisseur headless 4.14.0.94 après contrôle des dépendances. [Audit OpenCV](docs/colab_setup.md#audit-des-distributions-opencv).
 
-Les tâches techniques du Jour 02 sont terminées. Aucune donnée BraTS n'a été téléchargée. Le Jour 03 attend une instruction explicite de l'auteur, avec respect des conditions d'utilisation applicables.
+Les tâches techniques du Jour 02 sont terminées. À la clôture de cette journée, aucune donnée BraTS n'avait été téléchargée. L'auteur a ensuite demandé explicitement le Jour 03.
+
+## Jour 03 — Acquisition et analyse exploratoire
+
+Le [notebook 01](https://colab.research.google.com/github/oussama-allouch/MedSignal-Vision-AI/blob/main/notebooks/01_brats_acquisition_eda.ipynb) propose 23 cellules, avec contrôle authentifié Synapse, téléchargement désactivé par défaut, vérification de l'archive officielle, sélection reproductible de 60 patients (graine 42), extraction limitée à FLAIR et segmentation et analyse de la géométrie, des intensités, des labels et des volumes Whole Tumor. Les données restent temporaires dans Colab; les rapports et manifestes essentiels autorisés restent sur Drive privé. L'accès individuel est confirmé par l'auteur; le traitement cloud privé paraît compatible avec les conditions examinées, sans confirmation explicite des organisateurs.
+
+Les vérifications locales ont réussi (28 tests pytest, Ruff et schéma du notebook). L'implémentation attend l'exécution réelle dans Colab et la revue du JSON agrégé. Aucun nombre de patients réellement validés, aucune mesure EDA et aucun résultat d'entraînement ne sont encore disponibles. Les partitions 42/9/9 et les entraînements restent à réaliser ultérieurement. [Guide d'acquisition](docs/dataset_acquisition.md).
 
 ## Publication
 
