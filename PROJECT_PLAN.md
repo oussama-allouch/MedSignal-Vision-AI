@@ -62,6 +62,3 @@ Le rapport du Jour 02 a validé un runtime Tesla T4 sous Python 3.13.18 et PyTor
 - Graphiques réels, documentation du dataset, guides d'installation et d'utilisation.
 - Dépôt GitHub, captures authentiques, rapport académique français et v1.0.0.
 
-## Périmètre
-
-Prototype académique de recherche. Non validé cliniquement. Ne pas utiliser pour le diagnostic ou les décisions thérapeutiques.
